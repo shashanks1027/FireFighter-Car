@@ -1,0 +1,45 @@
+#,Section,From,To,Purpose,Notes,Color,Wired?
+1,Switch,"Battery + (2x 18650, 7.4V)","Power switch, input pin",Main on/off (the only switch),Off the breadboard. Rocker/toggle rated 5A or more; on a 3-pin switch use the middle pin,White,Yes
+2,Switch,"Power switch, output pin",L298N +12V (VS) screw terminal,Switched 7.4V,Off the breadboard. The only wire leaving the switch,White,Yes
+3,Power,L298N +12V screw terminal (shared),Arduino VIN pin,Arduino power (accepts 6-24V),Move the white wire that went to buck IN+. 2 wires in this screw: switch + VIN,White,Yes
+4,Power,Battery −,L298N GND screw terminal,Main ground,Off the breadboard. Battery − is never switched,White,Yes
+5,Power,L298N GND screw terminal (shared),Breadboard top − rail,Common ground for the Arduino side,2 wires in this screw: battery − + top − rail,Blue,Yes
+6,Arduino,Arduino 5V pin,Breadboard top + rail,The only 5V supply for the breadboard,"Arduino's built-in regulator, about 1.2A. The L298N +5V terminal stays empty",Red,Yes
+7,Arduino,Arduino GND pin,Breadboard top − rail,Arduino ground,Either GND pin on the power header,Blue,Yes
+8,Breadboard,Breadboard top + rail,Breadboard bottom + rail,5V jumper,Both rail pairs now carry the same 5V,Red,Yes
+9,Breadboard,Breadboard top − rail,Breadboard bottom − rail,Ground jumper,,Blue,Yes
+10,Breadboard,"470-1000µF 16V capacitor, long (+) leg",Breadboard bottom + rail,Absorbs servo and pump spikes,Striped (−) leg into the bottom − rail; place it near the servo,None,Yes
+11,Motor driver,Arduino D5 (PWM),L298N ENA,Left motor speed,"Remove ENA jumper cap; use the enable pin, not the 5V pin",Brown,Yes
+12,Motor driver,Arduino D2,L298N IN1,Left motor direction,Male-to-female jumper,Yellow,Yes
+13,Motor driver,Arduino D4,L298N IN2,Left motor direction,,Purple,Yes
+14,Motor driver,Arduino D6 (PWM),L298N ENB,Right motor speed,"Remove ENB jumper cap; use the enable pin, not the 5V pin",Orange,Yes
+15,Motor driver,Arduino D7,L298N IN3,Right motor direction,,Purple,Yes
+16,Motor driver,Arduino D8,L298N IN4,Right motor direction,,Purple,Yes
+17,Motors,"Front-left motor, terminal A",L298N OUT1,Left side drive,Off the breadboard. OUT1 holds 2 wires: front-left A + rear-left A,Red,Yes
+18,Motors,"Front-left motor, terminal B",L298N OUT2,Left side drive,OUT2 holds 2 wires: front-left B + rear-left B,Black,Yes
+19,Motors,"Rear-left motor, terminal A",L298N OUT1,Left side drive,Same screw as front-left A,Red,Yes
+20,Motors,"Rear-left motor, terminal B",L298N OUT2,Left side drive,"If this wheel spins opposite to front-left, swap its two wires",Black,Yes
+21,Motors,"Front-right motor, terminal A",L298N OUT3,Right side drive,Off the breadboard. OUT3 holds 2 wires: front-right A + rear-right A,Red,Yes
+22,Motors,"Front-right motor, terminal B",L298N OUT4,Right side drive,OUT4 holds 2 wires: front-right B + rear-right B,Black,Yes
+23,Motors,"Rear-right motor, terminal A",L298N OUT3,Right side drive,Same screw as front-right A,Red,Yes
+24,Motors,"Rear-right motor, terminal B",L298N OUT4,Right side drive,"If this wheel spins opposite to front-right, swap its two wires",Black,Yes
+25,Servo,Servo red wire,Breadboard bottom + rail,Servo power,Male-to-male jumper from the servo plug,Red,Yes
+26,Servo,Servo brown/black wire,Breadboard bottom − rail,Servo ground,,Brown,Yes
+27,Servo,Servo orange/yellow wire,Arduino D9,Pipe aiming signal,,Orange,Yes
+28,Pump & relay,Relay module VCC,Breadboard bottom + rail,Relay power,Female-to-male jumper,Red,Yes
+29,Pump & relay,Relay module GND,Breadboard bottom − rail,Relay ground,,Blue,Yes
+30,Pump & relay,Relay module IN,Arduino D3,Pump on/off control,Most blue relay modules are active-LOW,White,Yes
+31,Pump & relay,Relay COM,Breadboard bottom + rail,Pump supply,"For a 12V pump, use the L298N +12V screw instead",Red,Yes
+32,Pump & relay,Relay NO,Pump row (any free breadboard row),Switched pump power,,Yellow,Yes
+33,Pump & relay,Pump + (red),Pump row,Pump power,Tin the stranded wire with solder so it grips,Red,Yes
+34,Pump & relay,Pump − (black),Breadboard bottom − rail,Pump ground,Tin the stranded wire with solder so it grips,Black,Yes
+35,Pump & relay,"1N4007 diode, striped end (cathode)",Pump row,Spike protection,Diode's other leg goes into the bottom − rail,Orange,Yes
+36,IR sensors,Left IR sensor VCC,Breadboard top + rail,Left sensor power,,Red,Yes
+37,IR sensors,Left IR sensor GND,Breadboard top − rail,Left sensor ground,,Blue,Yes
+38,IR sensors,Left IR sensor DO / OUT,Arduino A1,Left detection,Usually LOW on detection,White,Yes
+39,IR sensors,Center IR sensor VCC,Breadboard top + rail,Center sensor power,,Red,Yes
+40,IR sensors,Center IR sensor GND,Breadboard top − rail,Center sensor ground,,Blue,Yes
+41,IR sensors,Center IR sensor DO / OUT,Arduino A0,Center detection,Usually LOW on detection,White,Yes
+42,IR sensors,Right IR sensor VCC,Breadboard top + rail,Right sensor power,,Red,Yes
+43,IR sensors,Right IR sensor GND,Breadboard top − rail,Right sensor ground,,Blue,Yes
+44,IR sensors,Right IR sensor DO / OUT,Arduino A2,Right detection,Usually LOW on detection,White,Yes
